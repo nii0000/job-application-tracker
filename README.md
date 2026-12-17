@@ -9,26 +9,36 @@ Built with Python 3 and the standard library only, so there is nothing to instal
 Add an application:
 
 ```
-python tracker.py add "Example Ltd" "Junior Software Developer" --url https://example.com/job
+python3 tracker.py add "Example Ltd" "Junior Software Developer" --url https://example.com/job
 ```
 
 List all applications, or only those with a given status:
 
 ```
-python tracker.py list
-python tracker.py list --status Interview
+python3 tracker.py list
+python3 tracker.py list --status Interview
 ```
 
 Change an application's status. The applied date is recorded the first time you mark it as Applied:
 
 ```
-python tracker.py status 1 Applied
+python3 tracker.py status 1 Applied
 ```
 
 Statuses: Saved, Applied, Interview, Offer, Rejected.
+
+## Running the tests
+
+Install pytest, then run the tests:
+
+```
+python3 -m pip install pytest
+python3 -m pytest
+```
 
 ## What it covers
 
 - Creating a SQLite table with a constrained `status` column
 - Inserting, selecting (with a filter), and updating rows
 - Parameterised queries, to keep user input out of the SQL text
+- Unit tests with pytest
