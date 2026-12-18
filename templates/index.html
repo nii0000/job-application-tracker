@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Application Tracker</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #222; }
+    h1 { margin-bottom: 4px; }
+    p.count { color: #666; margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #ddd; vertical-align: middle; }
+    th { background: #f5f5f5; }
+    td .current { font-size: 13px; color: #666; margin-bottom: 6px; }
+    td form.status { margin: 0; display: flex; gap: 6px; }
+    td form.status select { padding: 4px; font-size: 14px; }
+    td form.status button { padding: 4px 10px; font-size: 13px; cursor: pointer; }
+    form.add { margin-top: 30px; padding: 20px; background: #f9f9f9; border-radius: 8px; }
+    form.add h2 { margin-top: 0; font-size: 18px; }
+    form.add label { display: block; margin-top: 10px; font-size: 14px; color: #444; }
+    form.add input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; font-size: 14px; }
+    form.add button { margin-top: 16px; padding: 10px 18px; font-size: 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Job Application Tracker</h1>
+  <p class="count">{{ applications|length }} application(s)</p>
+
+  {% if applications %}
+  <table>
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Applied</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for app in applications %}
+      <tr>
+        <td>{{ app["company"] }}</td>
+        <td>{{ app["role"] }}</td>
+        <td>
+          <div class="current">Current: <strong>{{ app["status"] }}</strong></div>
+          <form class="status" method="post" action="/status/{{ app['id'] }}">
+            <select name="status">
+              {% for s in statuses %}
+              <option value="{{ s }}" {% if s == app["status"] %}selected{% endif %}>{{ s }}</option>
+              {% endfor %}
+            </select>
+            <button type="submit">Save</button>
+          </form>
+        </td>
+        <td>{{ app["applied_date"] or "-" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No applications yet. Add one below.</p>
+  {% endif %}
+
+  <form class="add" method="post" action="/add">
+    <h2>Add an application</h2>
+    <label>Company *
+      <input type="text" name="company" required maxlength="60">
+    </label>
+    <label>Role *
+      <input type="text" name="role" required maxlength="80">
+    </label>
+    <label>Listing link (optional)
+      <input type="url" name="url" maxlength="200">
+    </label>
+    <button type="submit">Add application</button>
+  </form>
+</body>
+</html>
