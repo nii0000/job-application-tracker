@@ -2,6 +2,8 @@
 
 A tool for tracking job applications, with a command-line interface and a web page. Data is stored in a local SQLite database (`applications.db`), created automatically the first time you run it.
 
+![Job application tracker web page](screenshot.png)
+
 Built with Python 3, SQLite and Flask. The command-line tool uses only the standard library. The web page needs Flask, which is installed in the setup steps below.
 
 ## Setup
